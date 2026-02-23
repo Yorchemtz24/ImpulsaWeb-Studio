@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImpulsaWeb Studio | Páginas que Generan Clientes</title>
+
+<style>
+:root {
+    --primary:#0f172a;
+    --accent:#c9a227;
+    --light:#f8fafc;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:var(--light);
+    color:var(--primary);
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px;
+}
+
+header{
+    background:var(--white);
+    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+    position:fixed;
+    width:100%;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:70px;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:var(--primary);
+    font-weight:500;
+}
+
+.btn-primary{
+    background:var(--accent);
+    color:white!important;
+    padding:10px 20px;
+    border-radius:30px;
+}
+
+.hero{
+    padding:150px 0 90px;
+    text-align:center;
+    background:linear-gradient(rgba(15,23,42,0.85),rgba(15,23,42,0.85)),
+    url('https://images.unsplash.com/photo-1492724441997-5dc865305da7');
+    background-size:cover;
+    color:white;
+}
+
+.hero h1{
+    font-size:2.4rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:650px;
+    margin:auto;
+    margin-bottom:30px;
+}
+
+.cta{
+    background:var(--accent);
+    padding:15px 35px;
+    border-radius:30px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.section{
+    padding:90px 0;
+}
+
+.section h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.2rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card-img{
+    height:180px;
+    background:#ddd;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#555;
+}
+
+.card-content{
+    padding:25px;
+    text-align:center;
+}
+
+.btn-demo{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 25px;
+    border:2px solid var(--accent);
+    color:var(--accent);
+    border-radius:30px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.btn-demo:hover{
+    background:var(--accent);
+    color:white;
+}
+
+.testimonials{
+    background:var(--primary);
+    color:white;
+}
+
+.testimonial-card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+}
+
+.pricing{
+    background:#eef2f6;
+}
+
+.price-card{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.price{
+    font-size:2.2rem;
+    margin:20px 0;
+    color:var(--accent);
+}
+
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:60px 0;
+}
+
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:14px 20px;
+    border-radius:50px;
+    font-weight:bold;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    z-index:999;
+}
+
+@media(max-width:768px){
+    .hero h1{font-size:1.8rem;}
+    .whatsapp{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">ImpulsaWeb Studio</div>
+<div class="nav-links">
+<a href="#modelos">Modelos</a>
+<a href="#precios">Planes</a>
+<a href="#contacto" class="btn-primary">Quiero Mi Página</a>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>Convierte Más Clientes Online</h1>
+<p>Diseñamos páginas modernas optimizadas para captar prospectos y generar ventas automáticamente.</p>
+<a href="#modelos" class="cta">Ver Modelos</a>
+</div>
+</section>
+
+<!-- MODELOS -->
+<section id="modelos" class="section">
+<div class="container">
+<h2>Explora Nuestros Modelos</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-img">Vista Previa Dentista</div>
+<div class="card-content">
+<h3>Clínica Dental</h3>
+<p>Agenda automática y captación de pacientes.</p>
+<a href="dentista.html" target="_blank" class="btn-demo">Ver Demo</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img">Vista Previa Fiestas</div>
+<div class="card-content">
+<h3>Salón de Fiestas</h3>
+<p>Galería atractiva y botón de WhatsApp.</p>
+<a href="salon-fiesta.html" target="_blank" class="btn-demo">Ver Demo</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img">Vista Previa Belleza</div>
+<div class="card-content">
+<h3>Salón de Belleza</h3>
+<p>Diseño elegante con lista de servicios.</p>
+<a href="belleza.html" target="_blank" class="btn-demo">Ver Demo</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img">Vista Previa Publicidad</div>
+<div class="card-content">
+<h3>Agencia Publicidad</h3>
+<p>Ideal para captar clientes B2B.</p>
+<a href="publicidad.html" target="_blank" class="btn-demo">Ver Demo</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img">Vista Previa Restaurante</div>
+<div class="card-content">
+<h3>Restaurante</h3>
+<p>Menú digital y sistema de reservas.</p>
+<a href="restaurante.html" target="_blank" class="btn-demo">Ver Demo</a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section testimonials">
+<div class="container">
+<h2>Clientes Satisfechos</h2>
+<div class="grid">
+<div class="testimonial-card">
+<p>"En el primer mes triplicamos nuestros prospectos."</p>
+<strong>— Carlos M.</strong>
+</div>
+<div class="testimonial-card">
+<p>"La mejor inversión digital que hemos hecho."</p>
+<strong>— Laura G.</strong>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios" class="section pricing">
+<div class="container">
+<h2>Planes de Crecimiento</h2>
+<div class="grid">
+
+<div class="price-card">
+<h3>Starter</h3>
+<div class="price">$50 USD</div>
+<p>Ideal para comenzar</p>
+<a href="#contacto" class="cta">Elegir Plan</a>
+</div>
+
+<div class="price-card">
+<h3>Pro</h3>
+<div class="price">$90 USD</div>
+<p>Más funciones, más ventas</p>
+<a href="#contacto" class="cta">Quiero Este</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer id="contacto">
+<div class="container">
+<h2>¿Listo para generar más clientes?</h2>
+<p>Escríbenos y recibe asesoría personalizada.</p>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/525642739461" target="_blank">
+💬 WhatsApp
+</a>
+
+</body>
+</html>

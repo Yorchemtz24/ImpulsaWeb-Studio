@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Studio Glow — Salón de Belleza</title>
+
+  <!-- ============================================================
+  ██████████████████████████████████████████████████████████████
+  ██   PLANTILLA NIVEL 2 — STUDIO GLOW                        ██
+  ██                                                          ██
+  ██   NUEVAS FUNCIONES VS NIVEL 1:                           ██
+  ██   ✅ Menú hamburguesa para móvil                          ██
+  ██   ✅ Animaciones al hacer scroll                          ██
+  ██   ✅ Contador de estadísticas animado                     ██
+  ██   ✅ Galería con lightbox (fotos se abren grandes)        ██
+  ██   ✅ Google Maps integrado                                ██
+  ██   ✅ Formulario envía a WhatsApp automáticamente          ██
+  ██   ✅ Sección de precios                                   ██
+  ██   ✅ Botón "volver arriba"                                ██
+  ██   ✅ 100% responsive móvil + tablet                       ██
+  ██                                                          ██
+  ██████████████████████████████████████████████████████████████
+  ============================================================ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       🎨 ZONA DE COLORES — SOLO CAMBIA ESTOS VALORES
+    ============================================================ */
+    :root {
+      --color-primario:    #D4587A;   /* ✏️ CAMBIA */
+      --color-secundario:  #2A1A2E;   /* ✏️ CAMBIA */
+      --color-acento:      #F7C5D5;   /* ✏️ CAMBIA */
+      --color-fondo-claro: #FDF8F5;   /* ✏️ CAMBIA */
+      --color-texto:       #222222;   /* ✏️ CAMBIA */
+      --color-texto-claro: #FFFFFF;
+      --fuente-titulo:     'Cormorant Garamond', serif;  /* ✏️ CAMBIA */
+      --fuente-cuerpo:     'Lato', sans-serif;
+    }
+
+    /* ============================================================
+       🔧 BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--fuente-cuerpo); color: var(--color-texto); background: var(--color-fondo-claro); line-height: 1.7; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    section { padding: 80px 20px; }
+
+    /* ============================================================
+       🧭 NAV
+    ============================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(42,26,46,0.97); backdrop-filter: blur(12px);
+      padding: 16px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+    .nav-logo { font-family: var(--fuente-titulo); font-size: 1.5rem; color: #fff; letter-spacing: 1px; }
+    .nav-logo span { color: var(--color-acento); }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--color-acento); }
+    .nav-cta { background: var(--color-primario); color: #fff !important; padding: 10px 24px; border-radius: 4px; font-weight: 700; }
+    .nav-cta:hover { background: var(--color-acento); color: var(--color-secundario) !important; }
+
+    /* HAMBURGUESA */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.abierto span:nth-child(2) { opacity: 0; }
+    .hamburger.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* MENÚ MÓVIL */
+    .nav-mobile {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(42,26,46,0.99); flex-direction: column;
+      align-items: center; justify-content: center; gap: 32px;
+    }
+    .nav-mobile.abierto { display: flex; }
+    .nav-mobile a { color: #fff; font-size: 1.5rem; font-family: var(--fuente-titulo); letter-spacing: 2px; transition: color 0.3s; }
+    .nav-mobile a:hover { color: var(--color-acento); }
+    .nav-mobile .nav-cta-mobile { background: var(--color-primario); padding: 14px 36px; border-radius: 4px; font-weight: 700; font-family: var(--fuente-cuerpo); font-size: 1rem; }
+
+    /* ============================================================
+       🖼️ HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 20px 80px; position: relative; overflow: hidden;
+      /* ✏️ CAMBIA: URL de imagen de fondo */
+      background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80');
+      background-size: cover; background-position: center; background-attachment: fixed;
+    }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(42,26,46,0.82) 0%, rgba(42,26,46,0.6) 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero-badge { display: inline-block; background: var(--color-acento); color: var(--color-secundario); font-size: 0.78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 6px 18px; border-radius: 2px; margin-bottom: 24px; }
+    .hero h1 { font-family: var(--fuente-titulo); font-size: clamp(2.4rem, 6vw, 4.8rem); color: #fff; line-height: 1.1; margin-bottom: 20px; }
+    .hero h1 em { font-style: italic; color: var(--color-acento); }
+    .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.88); max-width: 560px; margin: 0 auto 36px; }
+    .btn-hero { display: inline-block; background: var(--color-primario); color: #fff; padding: 16px 40px; border-radius: 4px; font-size: 1rem; font-weight: 700; letter-spacing: 1px; transition: all 0.3s; margin: 6px; }
+    .btn-hero:hover { background: var(--color-acento); color: var(--color-secundario); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,88,122,0.4); }
+    .btn-hero.outline { background: transparent; border: 2px solid rgba(255,255,255,0.6); color: #fff; }
+    .btn-hero.outline:hover { border-color: var(--color-acento); color: var(--color-acento); }
+
+    /* ============================================================
+       📊 CONTADOR DE ESTADÍSTICAS — NUEVO NIVEL 2
+    ============================================================ */
+    .stats-section {
+      background: var(--color-primario);
+      padding: 50px 20px;
+    }
+    .stats-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .stat-item { color: #fff; }
+    .stat-numero { font-family: var(--fuente-titulo); font-size: 3rem; font-weight: 700; line-height: 1; display: block; }
+    .stat-label { font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; margin-top: 6px; }
+
+    /* ============================================================
+       ℹ️ SOBRE NOSOTROS
+    ============================================================ */
+    .sobre { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .sobre-img { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .sobre-img img { width: 100%; height: 420px; object-fit: cover; }
+    .etiqueta { font-size: 0.78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--color-primario); margin-bottom: 12px; }
+    .sobre-texto h2 { font-family: var(--fuente-titulo); font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.2; margin-bottom: 18px; color: var(--color-secundario); }
+    .sobre-texto p { color: #555; margin-bottom: 14px; }
+
+    /* ============================================================
+       🛎️ SERVICIOS
+    ============================================================ */
+    .servicios-section { background: var(--color-secundario); text-align: center; }
+    .servicios-section .etiqueta { color: var(--color-acento); }
+    .servicios-section h2 { font-family: var(--fuente-titulo); font-size: clamp(1.8rem, 3vw, 2.8rem); color: #fff; margin-bottom: 12px; }
+    .servicios-section > p { color: rgba(255,255,255,0.65); max-width: 540px; margin: 0 auto 50px; }
+    .servicios-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .servicio-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 36px 28px; text-align: left; transition: all 0.3s; }
+    .servicio-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-6px); border-color: var(--color-primario); box-shadow: 0 12px 40px rgba(212,88,122,0.2); }
+    .servicio-icono { font-size: 2.2rem; margin-bottom: 16px; }
+    .servicio-card h3 { font-family: var(--fuente-titulo); color: #fff; font-size: 1.25rem; margin-bottom: 8px; }
+    .servicio-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+    /* ============================================================
+       💰 PRECIOS — NUEVO NIVEL 2
+    ============================================================ */
+    .precios-section { background: var(--color-fondo-claro); text-align: center; }
+    .precios-section h2 { font-family: var(--fuente-titulo); font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--color-secundario); margin-bottom: 12px; }
+    .precios-section > p { color: #777; max-width: 500px; margin: 0 auto 50px; }
+    .precios-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .precio-card { background: #fff; border-radius: 16px; padding: 40px 32px; box-shadow: 0 4px 30px rgba(0,0,0,0.07); border: 2px solid transparent; transition: all 0.3s; position: relative; }
+    .precio-card:hover { border-color: var(--color-primario); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(212,88,122,0.15); }
+    .precio-card.destacado { border-color: var(--color-primario); background: linear-gradient(135deg, #fff 0%, #fff5f7 100%); }
+    .precio-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--color-primario); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 18px; border-radius: 20px; white-space: nowrap; }
+    .precio-nombre { font-family: var(--fuente-titulo); font-size: 1.4rem; color: var(--color-secundario); margin-bottom: 8px; }
+    .precio-monto { font-family: var(--fuente-titulo); font-size: 3rem; color: var(--color-primario); font-weight: 700; line-height: 1; margin: 16px 0 6px; }
+    .precio-desde { font-size: 0.8rem; color: #999; margin-bottom: 24px; }
+    .precio-lista { list-style: none; text-align: left; margin-bottom: 28px; }
+    .precio-lista li { padding: 8px 0; border-bottom: 1px solid #f0f0f0; color: #555; font-size: 0.92rem; display: flex; align-items: center; gap: 10px; }
+    .precio-lista li::before { content: "✓"; color: var(--color-primario); font-weight: 700; flex-shrink: 0; }
+    .btn-precio { display: block; background: var(--color-primario); color: #fff; padding: 14px; border-radius: 6px; font-weight: 700; text-align: center; transition: all 0.3s; letter-spacing: 1px; }
+    .btn-precio:hover { background: var(--color-secundario); transform: translateY(-2px); }
+    .precio-card.destacado .btn-precio { background: var(--color-secundario); }
+    .precio-card.destacado .btn-precio:hover { background: var(--color-primario); }
+
+    /* ============================================================
+       📸 GALERÍA CON LIGHTBOX — NUEVO NIVEL 2
+    ============================================================ */
+    .galeria-section { background: var(--color-secundario); text-align: center; }
+    .galeria-section .etiqueta { color: var(--color-acento); }
+    .galeria-section h2 { font-family: var(--fuente-titulo); font-size: clamp(1.8rem, 3vw, 2.8rem); color: #fff; margin-bottom: 40px; }
+    .galeria-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 220px); gap: 12px; }
+    .g-item { overflow: hidden; border-radius: 10px; cursor: pointer; position: relative; }
+    .g-item::after { content: "🔍"; position: absolute; inset: 0; background: rgba(212,88,122,0.6); display: flex; align-items: center; justify-content: center; font-size: 2rem; opacity: 0; transition: opacity 0.3s; }
+    .g-item:hover::after { opacity: 1; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .g-item:hover img { transform: scale(1.08); }
+    .g-item:first-child { grid-row: span 2; }
+
+    /* LIGHTBOX */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; padding: 20px; }
+    .lightbox.activo { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 60px rgba(0,0,0,0.8); }
+    .lightbox-cerrar { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2.5rem; cursor: pointer; line-height: 1; transition: color 0.2s; background: none; border: none; }
+    .lightbox-cerrar:hover { color: var(--color-acento); }
+    .lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; font-size: 2.5rem; cursor: pointer; background: rgba(255,255,255,0.1); border: none; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+    .lightbox-prev:hover, .lightbox-next:hover { background: var(--color-primario); }
+
+    /* ============================================================
+       ⭐ TESTIMONIOS
+    ============================================================ */
+    .testimonios-section { background: #fff; text-align: center; }
+    .testimonios-section h2 { font-family: var(--fuente-titulo); font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--color-secundario); margin-bottom: 40px; }
+    .testimonios-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .testimonio-card { background: var(--color-fondo-claro); border-radius: 12px; padding: 32px 28px; text-align: left; border-top: 3px solid var(--color-primario); transition: transform 0.3s; }
+    .testimonio-card:hover { transform: translateY(-4px); }
+    .estrellas { color: var(--color-primario); font-size: 1.1rem; margin-bottom: 12px; }
+    .testimonio-card p { color: #555; font-style: italic; margin-bottom: 18px; font-size: 0.95rem; }
+    .testimonio-autor { font-weight: 700; font-size: 0.85rem; color: var(--color-secundario); }
+
+    /* ============================================================
+       📍 MAPA — NUEVO NIVEL 2
+    ============================================================ */
+    .mapa-section { background: var(--color-fondo-claro); padding: 0; }
+    .mapa-wrapper { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; }
+    .mapa-info { padding: 60px 50px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+    .mapa-info .etiqueta { margin-bottom: 4px; }
+    .mapa-info h2 { font-family: var(--fuente-titulo); font-size: 2.2rem; color: var(--color-secundario); line-height: 1.2; }
+    .mapa-dato { display: flex; gap: 16px; align-items: flex-start; }
+    .mapa-dato-icono { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .mapa-dato-texto strong { display: block; color: var(--color-secundario); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+    .mapa-dato-texto span { color: #555; font-size: 0.95rem; }
+    .mapa-iframe { width: 100%; height: 420px; display: block; border: none; filter: grayscale(20%); }
+
+    /* ============================================================
+       📩 FORMULARIO — MEJORADO NIVEL 2 (envía a WhatsApp)
+    ============================================================ */
+    .contacto-section { background: var(--color-secundario); text-align: center; }
+    .contacto-section .etiqueta { color: var(--color-acento); }
+    .contacto-section h2 { font-family: var(--fuente-titulo); font-size: clamp(1.8rem, 3vw, 2.6rem); color: #fff; margin-bottom: 10px; }
+    .contacto-section > p { color: rgba(255,255,255,0.65); margin-bottom: 44px; }
+    .contacto-wrapper { max-width: 700px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contacto-wrapper .full { grid-column: span 2; }
+    .form-group { display: flex; flex-direction: column; text-align: left; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 14px 16px; color: #fff; font-family: var(--fuente-cuerpo); font-size: 0.95rem; transition: border-color 0.3s; outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--color-primario); background: rgba(255,255,255,0.1); }
+    .form-group select option { background: var(--color-secundario); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-form { grid-column: span 2; background: var(--color-primario); color: #fff; border: none; padding: 16px 40px; border-radius: 8px; font-size: 1rem; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.3s; margin-top: 8px; }
+    .btn-form:hover { background: var(--color-acento); color: var(--color-secundario); transform: translateY(-2px); }
+    .form-success { display: none; grid-column: span 2; background: rgba(80,200,120,0.15); border: 1px solid rgba(80,200,120,0.4); border-radius: 8px; padding: 20px; color: #7be0a0; font-weight: 600; text-align: center; font-size: 1.05rem; }
+    .contacto-extras { max-width: 700px; margin: 36px auto 0; display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+    .contacto-item { color: rgba(255,255,255,0.65); font-size: 0.9rem; }
+    .contacto-item span { color: var(--color-acento); font-weight: 700; margin-right: 8px; }
+
+    /* ============================================================
+       👣 FOOTER
+    ============================================================ */
+    footer { background: #0d0d1a; color: rgba(255,255,255,0.5); text-align: center; padding: 36px 20px; font-size: 0.85rem; }
+    footer strong { color: #fff; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--color-acento); }
+
+    /* ============================================================
+       💬 WHATSAPP + VOLVER ARRIBA — MEJORADO NIVEL 2
+    ============================================================ */
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 9998; background: #25D366; color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: transform 0.3s; }
+    .wa-float:hover { transform: scale(1.1); }
+    .btn-arriba { position: fixed; bottom: 96px; right: 28px; z-index: 9998; background: var(--color-primario); color: #fff; width: 46px; height: 46px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 16px rgba(212,88,122,0.4); transition: all 0.3s; border: none; cursor: pointer; }
+    .btn-arriba:hover { background: var(--color-secundario); transform: translateY(-3px); }
+    .btn-arriba.visible { display: flex; }
+
+    /* ============================================================
+       ✨ ANIMACIONES AL SCROLL — NUEVO NIVEL 2
+    ============================================================ */
+    .animar { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .animar.visible { opacity: 1; transform: translateY(0); }
+    .animar-delay-1 { transition-delay: 0.1s; }
+    .animar-delay-2 { transition-delay: 0.2s; }
+    .animar-delay-3 { transition-delay: 0.3s; }
+    .animar-delay-4 { transition-delay: 0.4s; }
+    .animar-delay-5 { transition-delay: 0.5s; }
+    .animar-delay-6 { transition-delay: 0.6s; }
+
+    /* ============================================================
+       📱 RESPONSIVE MÓVIL
+    ============================================================ */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 100px 20px 60px; background-attachment: scroll; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .btn-hero { display: block; margin: 8px auto; max-width: 260px; text-align: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat-numero { font-size: 2.4rem; }
+      .sobre { grid-template-columns: 1fr; gap: 30px; }
+      .sobre-img img { height: 280px; }
+      .servicios-grid { grid-template-columns: 1fr; }
+      .precios-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 160px); }
+      .g-item:first-child { grid-row: span 1; }
+      .testimonios-grid { grid-template-columns: 1fr; }
+      .mapa-wrapper { grid-template-columns: 1fr; }
+      .mapa-info { padding: 40px 24px; }
+      .mapa-iframe { height: 280px; }
+      .contacto-wrapper { grid-template-columns: 1fr; }
+      .contacto-wrapper .full, .btn-form { grid-column: span 1; }
+      .contacto-extras { flex-direction: column; align-items: center; gap: 14px; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .servicios-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+  🧭 NAVEGACIÓN
+============================================================ -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <!-- ✏️ CAMBIA: nombre del negocio -->
+    Studio <span>Glow</span>
+  </div>
+
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links">
+    <!-- ✏️ CAMBIA: textos del menú -->
+    <li><a href="#nosotros">Quiénes Somos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#galeria">Portfolio</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Agendar Cita</a></li>
+  </ul>
+</nav>
+
+<!-- Menú móvil -->
+<nav class="nav-mobile" id="navMobile">
+  <!-- ✏️ CAMBIA: mismos textos que arriba -->
+  <a href="#nosotros"  onclick="toggleMenu()">Quiénes Somos</a>
+  <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+  <a href="#precios"   onclick="toggleMenu()">Precios</a>
+  <a href="#galeria"   onclick="toggleMenu()">Portfolio</a>
+  <a href="#contacto"  onclick="toggleMenu()">Contacto</a>
+  <a href="#contacto"  class="nav-cta-mobile" onclick="toggleMenu()">✦ Agendar Cita</a>
+</nav>
+
+
+<!-- ============================================================
+  🖼️ HERO
+============================================================ -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <!-- ✏️ CAMBIA: badge, título, descripción y botones -->
+    <div class="hero-badge">✦ Salón de Belleza Premium</div>
+    <h1>Tu <em>belleza</em>, nuestra pasión y dedicación</h1>
+    <p>Cortes, coloración y tratamientos con las mejores técnicas y productos de primera calidad.</p>
+    <a href="#contacto" class="btn-hero">Agendar Cita</a>
+    <a href="#servicios" class="btn-hero outline">Ver Servicios ↓</a>
+  </div>
+</section>
+
+
+<!-- ============================================================
+  📊 ESTADÍSTICAS — NUEVO NIVEL 2
+  ✏️ CAMBIA: los números y etiquetas
+============================================================ -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item animar animar-delay-1">
+      <span class="stat-numero" data-meta="10">0</span>
+      <span class="stat-label">Años de experiencia</span>
+    </div>
+    <div class="stat-item animar animar-delay-2">
+      <span class="stat-numero" data-meta="500">0</span>
+      <span class="stat-label">Clientas felices</span>
+    </div>
+    <div class="stat-item animar animar-delay-3">
+      <span class="stat-numero" data-meta="6">0</span>
+      <span class="stat-label">Servicios disponibles</span>
+    </div>
+    <div class="stat-item animar animar-delay-4">
+      <span class="stat-numero" data-meta="100">0</span>
+      <span class="stat-label">% de satisfacción</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+  ℹ️ SOBRE NOSOTROS
+============================================================ -->
+<section id="nosotros" style="background: var(--color-fondo-claro);">
+  <div class="sobre">
+    <div class="sobre-img animar">
+      <!-- ✏️ CAMBIA: imagen del negocio o equipo -->
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Equipo Studio Glow" />
+    </div>
+    <div class="sobre-texto animar animar-delay-2">
+      <div class="etiqueta">Nuestra Historia</div>
+      <h2>
+        <!-- ✏️ CAMBIA: título -->
+        Un equipo apasionado por la belleza
+      </h2>
+      <!-- ✏️ CAMBIA: texto descriptivo del negocio -->
+      <p>Somos un salón familiar con más de 10 años de experiencia, dedicados a realzar la belleza natural de cada clienta con técnicas modernas y productos de primera calidad.</p>
+      <p>Nuestro equipo está comprometido con la calidad, el servicio y la satisfacción de cada persona que nos visita.</p>
+      <a href="#contacto" class="btn-hero" style="display:inline-block; margin-top:10px;">Contáctanos →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+  🛎️ SERVICIOS
+============================================================ -->
+<section id="servicios" class="servicios-section">
+  <div class="etiqueta animar">Lo que te puede hacer brillar</div>
+  <h2 class="animar animar-delay-1">Nuestros Servicios</h2>
+  <p class="animar animar-delay-2">Descubre todo lo que tenemos para ti.</p>
+
+  <div class="servicios-grid">
+    <!-- ✏️ CAMBIA: tarjetas de servicios -->
+    <div class="servicio-card animar animar-delay-1">
+      <div class="servicio-icono">🎨</div>
+      <h3>Coloración Express</h3>
+      <p>Matices, mechas y tintes con las mejores marcas para lograr el color que siempre soñaste.</p>
+    </div>
+    <div class="servicio-card animar animar-delay-2">
+      <div class="servicio-icono">✂️</div>
+      <h3>Corte y Peinado</h3>
+      <p>Cortes modernos y clásicos adaptados a tu estilo de vida y tipo de cabello.</p>
+    </div>
+    <div class="servicio-card animar animar-delay-3">
+      <div class="servicio-icono">💅</div>
+      <h3>Manicure & Pedicure</h3>
+      <p>Tratamientos completos para manos y pies con acabados en gel, acrílico o esmalte.</p>
+    </div>
+    <div class="servicio-card animar animar-delay-4">
+      <div class="servicio-icono">💆</div>
+      <h3>Tratamientos Capilares</h3>
+      <p>Keratina, hidratación profunda y reconstrucción capilar para un cabello suave y brillante.</p>
+    </div>
+    <div class="servicio-card animar animar-delay-5">
+      <div class="servicio-icono">👁️</div>
+      <h3>Cejas y Pestañas</h3>
+      <p>Diseño de cejas, lifting de pestañas y tinte para una mirada más expresiva y definida.</p>
+    </div>
+    <div class="servicio-card animar animar-delay-6">
+      <div class="servicio-icono">💄</div>
+      <h3>Maquillaje Profesional</h3>
+      <p>Maquillaje para eventos, bodas y sesiones fotográficas con productos de alta gama.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+  💰 PRECIOS — NUEVO NIVEL 2
+  ✏️ CAMBIA: nombres, precios y lista de incluye
+============================================================ -->
+<section id="precios" class="precios-section">
+  <div class="etiqueta animar">Nuestros Paquetes</div>
+  <h2 class="animar animar-delay-1">Precios Transparentes</h2>
+  <p class="animar animar-delay-2">Sin sorpresas. Calidad garantizada en cada servicio.</p>
+
+  <div class="precios-grid">
+
+    <!-- PAQUETE 1 -->
+    <div class="precio-card animar animar-delay-1">
+      <div class="precio-nombre">Esencial</div>
+      <div class="precio-monto">$250</div>
+      <div class="precio-desde">precio desde (MXN)</div>
+      <ul class="precio-lista">
+        <!-- ✏️ CAMBIA: lo que incluye -->
+        <li>Corte de cabello</li>
+        <li>Lavado y secado</li>
+        <li>Peinado básico</li>
+        <li>Consulta de estilo</li>
+      </ul>
+      <a href="#contacto" class="btn-precio">Agendar →</a>
+    </div>
+
+    <!-- PAQUETE 2 — DESTACADO -->
+    <div class="precio-card destacado animar animar-delay-2">
+      <div class="precio-badge">⭐ Más popular</div>
+      <div class="precio-nombre">Completo</div>
+      <div class="precio-monto">$650</div>
+      <div class="precio-desde">precio desde (MXN)</div>
+      <ul class="precio-lista">
+        <!-- ✏️ CAMBIA: lo que incluye -->
+        <li>Corte + coloración</li>
+        <li>Tratamiento hidratante</li>
+        <li>Peinado profesional</li>
+        <li>Manicure express</li>
+        <li>Consulta personalizada</li>
+      </ul>
+      <a href="#contacto" class="btn-precio">Agendar →</a>
+    </div>
+
+    <!-- PAQUETE 3 -->
+    <div class="precio-card animar animar-delay-3">
+      <div class="precio-nombre">Premium</div>
+      <div class="precio-monto">$1,200</div>
+      <div class="precio-desde">precio desde (MXN)</div>
+      <ul class="precio-lista">
+        <!-- ✏️ CAMBIA: lo que incluye -->
+        <li>Todo el paquete Completo</li>
+        <li>Keratina o alaciado</li>
+        <li>Manicure & pedicure gel</li>
+        <li>Maquillaje profesional</li>
+        <li>Fotografía de resultados</li>
+      </ul>
+      <a href="#contacto" class="btn-precio">Agendar →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+  📸 GALERÍA CON LIGHTBOX — NUEVO NIVEL 2
+============================================================ -->
+<section id="galeria" class="galeria-section">
+  <div class="etiqueta animar">Portfolio</div>
+  <h2 class="animar animar-delay-1">Un vistazo a nuestro trabajo</h2>
+
+  <div class="galeria-grid">
+    <!-- ✏️ CAMBIA: reemplaza las URLs con fotos reales del cliente -->
+    <div class="g-item" onclick="abrirLightbox(0)">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80" alt="Interior del salón" />
+    </div>
+    <div class="g-item" onclick="abrirLightbox(1)">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80" alt="Coloración" />
+    </div>
+    <div class="g-item" onclick="abrirLightbox(2)">
+      <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80" alt="Corte" />
+    </div>
+    <div class="g-item" onclick="abrirLightbox(3)">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Manicure" />
+    </div>
+    <div class="g-item" onclick="abrirLightbox(4)">
+      <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Tratamiento" />
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX (no tocar) -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-cerrar" onclick="cerrarLightbox()">×</button>
+  <button class="lightbox-prev" onclick="cambiarFoto(-1)">‹</button>
+  <img id="lightbox-img" src="" alt="Foto ampliada" />
+  <button class="lightbox-next" onclick="cambiarFoto(1)">›</button>
+</div>
+
+
+<!-- ============================================================
+  ⭐ TESTIMONIOS
+============================================================ -->
+<section class="testimonios-section">
+  <div class="etiqueta animar">Opiniones</div>
+  <h2 class="animar animar-delay-1">Lo que dicen nuestras clientas</h2>
+  <div class="testimonios-grid">
+    <!-- ✏️ CAMBIA: testimonios reales -->
+    <div class="testimonio-card animar animar-delay-1">
+      <div class="estrellas">★★★★★</div>
+      <p>"Increíble experiencia, salí con el cabello hermoso. El equipo es muy profesional y atento. ¡Ya quiero regresar!"</p>
+      <div class="testimonio-autor">— María González</div>
+    </div>
+    <div class="testimonio-card animar animar-delay-2">
+      <div class="estrellas">★★★★★</div>
+      <p>"Me hicieron la keratina y quedé fascinada. El ambiente del salón es muy bonito y las chicas muy amables."</p>
+      <div class="testimonio-autor">— Sofía Ramírez</div>
+    </div>
+    <div class="testimonio-card animar animar-delay-3">
+      <div class="estrellas">★★★★★</div>
+      <p>"El maquillaje para mi boda estuvo perfecto, duró toda la noche. 100% recomendado Studio Glow."</p>
+      <div class="testimonio-autor">— Ana Torres</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+  📍 MAPA DE UBICACIÓN — NUEVO NIVEL 2
+  ✏️ CAMBIA los datos de contacto y el src del iframe del mapa:
+  1. Ve a maps.google.com
+  2. Busca la dirección del negocio
+  3. Clic en "Compartir" → "Insertar mapa"
+  4. Copia el src="..." y pégalo abajo
+============================================================ -->
+<section class="mapa-section">
+  <div class="mapa-wrapper">
+    <div class="mapa-info animar">
+      <div class="etiqueta">Encuéntranos</div>
+      <h2>Visítanos en nuestro salón</h2>
+
+      <div class="mapa-dato">
+        <div class="mapa-dato-icono">📍</div>
+        <div class="mapa-dato-texto">
+          <strong>Dirección</strong>
+          <!-- ✏️ CAMBIA -->
+          <span>Calle Principal #123, Col. Centro, Toluca, Méx.</span>
+        </div>
+      </div>
+
+      <div class="mapa-dato">
+        <div class="mapa-dato-icono">🕐</div>
+        <div class="mapa-dato-texto">
+          <strong>Horario</strong>
+          <!-- ✏️ CAMBIA -->
+          <span>Lunes a Sábado: 9:00am – 8:00pm</span>
+        </div>
+      </div>
+
+      <div class="mapa-dato">
+        <div class="mapa-dato-icono">📞</div>
+        <div class="mapa-dato-texto">
+          <strong>Teléfono</strong>
+          <!-- ✏️ CAMBIA -->
+          <span>722 123 4567</span>
+        </div>
+      </div>
+
+      <div class="mapa-dato">
+        <div class="mapa-dato-icono">🅿️</div>
+        <div class="mapa-dato-texto">
+          <strong>Estacionamiento</strong>
+          <!-- ✏️ CAMBIA o borra este bloque si no aplica -->
+          <span>Estacionamiento gratuito disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✏️ CAMBIA el src con el link de Google Maps de tu cliente
+         Instrucciones: maps.google.com → buscar dirección → Compartir → Insertar mapa → copiar src -->
+    <iframe
+      class="mapa-iframe"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.661559546965!2d-99.14340578509485!3d19.422012086886573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sCiudad%20de%20M%C3%A9xico!5e0!3m2!1ses-419!2smx!4v1234567890"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+
+<!-- ============================================================
+  📩 FORMULARIO — ENVÍA A WHATSAPP
+  ✏️ CAMBIA el número de WhatsApp en el JavaScript al final
+============================================================ -->
+<section id="contacto" class="contacto-section">
+  <div class="etiqueta">Contáctanos</div>
+  <h2>Agenda tu Cita</h2>
+  <p>Completa el formulario y te escribimos por WhatsApp de inmediato.</p>
+
+  <form class="contacto-wrapper" id="contactForm" onsubmit="enviarWhatsApp(event)">
+    <div class="form-group">
+      <label>Nombre completo *</label>
+      <input type="text" id="f-nombre" placeholder="Tu nombre" required />
+    </div>
+    <div class="form-group">
+      <label>Teléfono / WhatsApp *</label>
+      <input type="tel" id="f-telefono" placeholder="ej. 722 123 4567" required />
+    </div>
+    <div class="form-group">
+      <label>Correo electrónico</label>
+      <input type="email" id="f-email" placeholder="tu@correo.com" />
+    </div>
+    <div class="form-group">
+      <label>¿Qué servicio deseas? *</label>
+      <select id="f-servicio" required>
+        <!-- ✏️ CAMBIA: opciones según el giro -->
+        <option value="">Selecciona un servicio</option>
+        <option>Corte de cabello</option>
+        <option>Coloración</option>
+        <option>Manicure / Pedicure</option>
+        <option>Tratamiento capilar</option>
+        <option>Cejas y Pestañas</option>
+        <option>Maquillaje profesional</option>
+        <option>Paquete Completo</option>
+        <option>Paquete Premium</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Fecha preferida</label>
+      <input type="date" id="f-fecha" />
+    </div>
+    <div class="form-group">
+      <label>Hora preferida</label>
+      <input type="text" id="f-hora" placeholder="ej. 11:00 am" />
+    </div>
+    <div class="form-group full">
+      <label>Mensaje adicional</label>
+      <textarea id="f-mensaje" placeholder="¿Algo más que quieras contarnos?"></textarea>
+    </div>
+    <button type="submit" class="btn-form" id="btnEnviar">
+      💬 Enviar por WhatsApp →
+    </button>
+    <div class="form-success" id="formSuccess">
+      ✅ ¡Redirigiendo a WhatsApp! En unos segundos podrás confirmar tu cita.
+    </div>
+  </form>
+
+  <div class="contacto-extras">
+    <!-- ✏️ CAMBIA: datos de contacto -->
+    <div class="contacto-item"><span>📞</span>56 4273 9461</div>
+    <div class="contacto-item"><span>📍</span>Calle Principal #123, Toluca</div>
+    <div class="contacto-item"><span>🕐</span>Lun – Sáb: 9:00am – 8:00pm</div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+  👣 FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-links">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#precios">Precios</a>
+    <a href="#galeria">Portfolio</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <!-- ✏️ CAMBIA: nombre del negocio -->
+  <p>© 2025 <strong>Studio Glow</strong> — Todos los derechos reservados.</p>
+  <p style="margin-top:8px; font-size:0.78rem; opacity:0.5;">Diseñado con ❤️ en México</p>
+</footer>
+
+
+<!-- BOTÓN VOLVER ARRIBA -->
+<button class="btn-arriba" id="btnArriba" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Volver arriba">↑</button>
+
+<!-- WHATSAPP FLOTANTE -->
+<!-- ✏️ CAMBIA: número de WhatsApp -->
+<a href="https://wa.me/5217221234567?text=Hola,%20vi%20su%20página%20web%20y%20me%20gustaría%20agendar%20una%20cita."
+   class="wa-float" target="_blank" title="WhatsApp">💬</a>
+
+
+<!-- ============================================================
+  ⚙️ JAVASCRIPT — No necesitas cambiar nada excepto donde dice ✏️
+============================================================ -->
+<script>
+
+  /* ── MENÚ HAMBURGUESA ── */
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('abierto');
+    document.getElementById('navMobile').classList.toggle('abierto');
+    document.body.style.overflow = document.getElementById('navMobile').classList.contains('abierto') ? 'hidden' : '';
+  }
+
+  /* ── NAV SOMBRA AL SCROLL ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('btnArriba').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  /* ── ANIMACIONES AL SCROLL ── */
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        // Iniciar contador si el elemento tiene data-meta
+        const num = entrada.target.querySelector('[data-meta]');
+        if (num) animarContador(num);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.animar').forEach(el => observador.observe(el));
+
+  /* ── CONTADOR ANIMADO ── */
+  function animarContador(el) {
+    const meta = parseInt(el.getAttribute('data-meta'));
+    const duracion = 1800;
+    const inicio = performance.now();
+    function actualizar(ahora) {
+      const progreso = Math.min((ahora - inicio) / duracion, 1);
+      const ease = 1 - Math.pow(1 - progreso, 3);
+      el.textContent = Math.floor(ease * meta);
+      if (progreso < 1) requestAnimationFrame(actualizar);
+      else el.textContent = meta;
+    }
+    requestAnimationFrame(actualizar);
+  }
+
+  /* ── LIGHTBOX DE GALERÍA ── */
+  // ✏️ CAMBIA: agrega aquí las mismas URLs de imágenes que pusiste en la galería
+  const fotos = [
+    'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1200&q=90',
+    'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1200&q=90',
+    'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=1200&q=90',
+    'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200&q=90',
+    'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1200&q=90',
+  ];
+  let fotoActual = 0;
+
+  function abrirLightbox(index) {
+    fotoActual = index;
+    document.getElementById('lightbox-img').src = fotos[index];
+    document.getElementById('lightbox').classList.add('activo');
+    document.body.style.overflow = 'hidden';
+  }
+  function cerrarLightbox() {
+    document.getElementById('lightbox').classList.remove('activo');
+    document.body.style.overflow = '';
+  }
+  function cambiarFoto(dir) {
+    fotoActual = (fotoActual + dir + fotos.length) % fotos.length;
+    document.getElementById('lightbox-img').src = fotos[fotoActual];
+  }
+  // Cerrar lightbox con tecla Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') cerrarLightbox();
+    if (e.key === 'ArrowLeft') cambiarFoto(-1);
+    if (e.key === 'ArrowRight') cambiarFoto(1);
+  });
+  // Cerrar al hacer clic fuera de la imagen
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) cerrarLightbox();
+  });
+
+  /* ── FORMULARIO ENVÍA A WHATSAPP ── */
+  function enviarWhatsApp(e) {
+    e.preventDefault();
+    const nombre   = document.getElementById('f-nombre').value;
+    const telefono = document.getElementById('f-telefono').value;
+    const servicio = document.getElementById('f-servicio').value;
+    const fecha    = document.getElementById('f-fecha').value;
+    const hora     = document.getElementById('f-hora').value;
+    const mensaje  = document.getElementById('f-mensaje').value;
+
+    if (!nombre || !telefono || !servicio) return;
+
+    // ✏️ CAMBIA: pon aquí el número de WhatsApp del negocio (52 + número sin ceros)
+    const numeroWA = '525642739461';
+
+    const texto = `¡Hola Studio Glow! 💇‍♀️
+Me gustaría agendar una cita.
+
+👤 *Nombre:* ${nombre}
+📱 *Teléfono:* ${telefono}
+✂️ *Servicio:* ${servicio}
+📅 *Fecha:* ${fecha || 'Por definir'}
+🕐 *Hora:* ${hora || 'Por definir'}
+${mensaje ? `💬 *Nota:* ${mensaje}` : ''}
+
+Vi su página web. ¡Gracias!`;
+
+    const btn = document.getElementById('btnEnviar');
+    btn.textContent = 'Abriendo WhatsApp...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'block';
+      btn.style.display = 'none';
+      window.open(`https://wa.me/${numeroWA}?text=${encodeURIComponent(texto)}`, '_blank');
+    }, 800);
+  }
+
+</script>
+
+</body>
+</html>

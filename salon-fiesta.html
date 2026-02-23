@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salón Éclat — Salón de Fiestas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primario:    #C9A44A;
+      --color-secundario:  #1E0A1A;
+      --color-acento:      #F0D890;
+      --color-fondo-claro: #FDF8F2;
+      --color-texto:       #2A1A0A;
+      --color-texto-claro: #FFFFFF;
+      --fuente-titulo:     'Italiana', serif;
+      --fuente-cuerpo:     'Raleway', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--fuente-cuerpo); color: var(--color-texto); background: var(--color-fondo-claro); line-height: 1.7; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    section { padding: 80px 20px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; background: rgba(30,10,26,0.97); backdrop-filter: blur(12px); padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; transition: box-shadow 0.3s; }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
+    .nav-logo { font-family: var(--fuente-titulo); font-size: 1.8rem; color: #fff; letter-spacing: 2px; }
+    .nav-logo span { color: var(--color-acento); }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--color-acento); }
+    .nav-cta { background: var(--color-primario); color: #1E0A1A !important; padding: 10px 24px; border-radius: 2px; font-weight: 600; }
+    .nav-cta:hover { background: var(--color-acento); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+    .hamburger.abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.abierto span:nth-child(2) { opacity: 0; }
+    .hamburger.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-mobile { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(30,10,26,0.99); flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+    .nav-mobile.abierto { display: flex; }
+    .nav-mobile a { color: #fff; font-size: 1.8rem; font-family: var(--fuente-titulo); letter-spacing: 3px; transition: color 0.3s; }
+    .nav-mobile a:hover { color: var(--color-acento); }
+    .nav-mobile .nav-cta-mobile { background: var(--color-primario); padding: 14px 40px; border-radius: 2px; font-weight: 600; font-family: var(--fuente-cuerpo); font-size: 0.9rem; letter-spacing: 2px; color: #1E0A1A; }
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 80px; position: relative; overflow: hidden; background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600&q=80'); background-size: cover; background-position: center; background-attachment: fixed; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(30,10,26,0.85) 0%, rgba(30,10,26,0.6) 60%, rgba(30,10,26,0.85) 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 820px; }
+    .hero-badge { display: inline-block; border: 1px solid var(--color-acento); color: var(--color-acento); font-size: 0.72rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; padding: 6px 22px; margin-bottom: 24px; }
+    .hero h1 { font-family: var(--fuente-titulo); font-size: clamp(2.8rem, 7vw, 5.5rem); color: #fff; line-height: 1.05; margin-bottom: 24px; }
+    .hero h1 em { font-style: italic; color: var(--color-acento); }
+    .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 40px; font-weight: 300; letter-spacing: 0.5px; }
+    .btn-hero { display: inline-block; background: var(--color-primario); color: #1E0A1A; padding: 16px 44px; border-radius: 2px; font-size: 0.9rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; margin: 6px; }
+    .btn-hero:hover { background: var(--color-acento); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,164,74,0.4); }
+    .btn-hero.outline { background: transparent; border: 1px solid rgba(255,255,255,0.5); color: #fff; }
+    .btn-hero.outline:hover { border-color: var(--color-acento); color: var(--color-acento); }
+    .stats-section { background: var(--color-primario); padding: 50px 20px; }
+    .stats-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .stat-item { color: #1E0A1A; }
+    .stat-numero { font-family: var(--fuente-titulo); font-size: 3.2rem; font-weight: 400; line-height: 1; display: block; }
+    .stat-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-top: 6px; font-weight: 600; }
+    .sobre { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .sobre-img { border-radius: 4px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+    .sobre-img img { width: 100%; height: 420px; object-fit: cover; }
+    .etiqueta { font-size: 0.72rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--color-primario); margin-bottom: 12px; }
+    .sobre-texto h2 { font-family: var(--fuente-titulo); font-size: clamp(2rem, 3vw, 3rem); line-height: 1.15; margin-bottom: 18px; color: var(--color-secundario); }
+    .sobre-texto p { color: #666; margin-bottom: 14px; font-weight: 300; }
+    .servicios-section { background: var(--color-secundario); text-align: center; }
+    .servicios-section .etiqueta { color: var(--color-acento); }
+    .servicios-section h2 { font-family: var(--fuente-titulo); font-size: clamp(2rem, 3vw, 3rem); color: #fff; margin-bottom: 12px; }
+    .servicios-section > p { color: rgba(255,255,255,0.6); max-width: 540px; margin: 0 auto 50px; font-weight: 300; }
+    .servicios-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .servicio-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,164,74,0.2); border-radius: 4px; padding: 36px 28px; text-align: left; transition: all 0.3s; }
+    .servicio-card:hover { background: rgba(201,164,74,0.08); transform: translateY(-6px); border-color: var(--color-primario); }
+    .servicio-icono { font-size: 2.2rem; margin-bottom: 16px; }
+    .servicio-card h3 { font-family: var(--fuente-titulo); color: var(--color-acento); font-size: 1.4rem; margin-bottom: 8px; }
+    .servicio-card p { color: rgba(255,255,255,0.55); font-size: 0.9rem; font-weight: 300; }
+    .precios-section { background: var(--color-fondo-claro); text-align: center; }
+    .precios-section h2 { font-family: var(--fuente-titulo); font-size: clamp(2rem, 3vw, 3rem); color: var(--color-secundario); margin-bottom: 12px; }
+    .precios-section > p { color: #888; max-width: 500px; margin: 0 auto 50px; font-weight: 300; }
+    .precios-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .precio-card { background: #fff; border-radius: 4px; padding: 40px 32px; box-shadow: 0 4px 30px rgba(0,0,0,0.06); border: 1px solid #e8e0d0; transition: all 0.3s; position: relative; }
+    .precio-card:hover { border-color: var(--color-primario); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(201,164,74,0.15); }
+    .precio-card.destacado { border-color: var(--color-primario); background: linear-gradient(135deg, #fff 0%, #fdf5e0 100%); }
+    .precio-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--color-primario); color: #1E0A1A; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 18px; border-radius: 20px; white-space: nowrap; }
+    .precio-nombre { font-family: var(--fuente-titulo); font-size: 1.6rem; color: var(--color-secundario); margin-bottom: 8px; }
+    .precio-monto { font-family: var(--fuente-titulo); font-size: 3rem; color: var(--color-primario); font-weight: 400; line-height: 1; margin: 16px 0 6px; }
+    .precio-desde { font-size: 0.8rem; color: #999; margin-bottom: 24px; }
+    .precio-lista { list-style: none; text-align: left; margin-bottom: 28px; }
+    .precio-lista li { padding: 8px 0; border-bottom: 1px solid #f5ede0; color: #555; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; font-weight: 400; }
+    .precio-lista li::before { content: "✦"; color: var(--color-primario); font-size: 0.7rem; flex-shrink: 0; }
+    .btn-precio { display: block; background: var(--color-primario); color: #1E0A1A; padding: 14px; border-radius: 2px; font-weight: 700; text-align: center; transition: all 0.3s; letter-spacing: 2px; font-size: 0.85rem; text-transform: uppercase; }
+    .btn-precio:hover { background: var(--color-secundario); color: #fff; transform: translateY(-2px); }
+    .galeria-section { background: var(--color-secundario); text-align: center; }
+    .galeria-section .etiqueta { color: var(--color-acento); }
+    .galeria-section h2 { font-family: var(--fuente-titulo); font-size: clamp(2rem, 3vw, 3rem); color: #fff; margin-bottom: 40px; }
+    .galeria-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 220px); gap: 12px; }
+    .g-item { overflow: hidden; border-radius: 4px; cursor: pointer; position: relative; }
+    .g-item::after { content: "✦"; position: absolute; inset: 0; background: rgba(201,164,74,0.6); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #fff; opacity: 0; transition: opacity 0.3s; }
+    .g-item:hover::after { opacity: 1; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .g-item:hover img { transform: scale(1.08); }
+    .g-item:first-child { grid-row: span 2; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.96); align-items: center; justify-content: center; padding: 20px; }
+    .lightbox.activo { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 4px; }
+    .lightbox-cerrar { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2.5rem; cursor: pointer; background: none; border: none; }
+    .lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; font-size: 2rem; cursor: pointer; background: rgba(255,255,255,0.08); border: none; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+    .lightbox-prev { left: 16px; } .lightbox-next { right: 16px; }
+    .lightbox-prev:hover, .lightbox-next:hover { background: var(--color-primario); }
+    .testimonios-section { background: #fff; text-align: center; }
+    .testimonios-section h2 { font-family: var(--fuente-titulo); font-size: clamp(2rem, 3vw, 2.8rem); color: var(--color-secundario); margin-bottom: 40px; }
+    .testimonios-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .testimonio-card { background: var(--color-fondo-claro); border-radius: 4px; padding: 32px 28px; text-align: left; border-top: 2px solid var(--color-primario); transition: transform 0.3s; }
+    .testimonio-card:hover { transform: translateY(-4px); }
+    .estrellas { color: var(--color-primario); font-size: 1rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .testimonio-card p { color: #666; font-style: italic; margin-bottom: 18px; font-size: 0.93rem; font-weight: 300; }
+    .testimonio-autor { font-weight: 600; font-size: 0.85rem; color: var(--color-secundario); letter-spacing: 1px; }
+    .mapa-section { padding: 0; }
+    .mapa-wrapper { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; }
+    .mapa-info { padding: 60px 50px; display: flex; flex-direction: column; justify-content: center; gap: 24px; background: var(--color-fondo-claro); }
+    .mapa-info h2 { font-family: var(--fuente-titulo); font-size: 2.2rem; color: var(--color-secundario); line-height: 1.2; }
+    .mapa-dato { display: flex; gap: 16px; align-items: flex-start; }
+    .mapa-dato-icono { font-size: 1.4rem; flex-shrink: 0; }
+    .mapa-dato-texto strong { display: block; color: var(--color-secundario); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3px; }
+    .mapa-dato-texto span { color: #666; font-size: 0.93rem; font-weight: 300; }
+    .mapa-iframe { width: 100%; height: 420px; display: block; border: none; }
+    .contacto-section { background: var(--color-secundario); text-align: center; }
+    .contacto-section .etiqueta { color: var(--color-acento); }
+    .contacto-section h2 { font-family: var(--fuente-titulo); font-size: clamp(2rem, 3vw, 2.8rem); color: #fff; margin-bottom: 10px; }
+    .contacto-section > p { color: rgba(255,255,255,0.6); margin-bottom: 44px; font-weight: 300; }
+    .contacto-wrapper { max-width: 700px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contacto-wrapper .full { grid-column: span 2; }
+    .form-group { display: flex; flex-direction: column; text-align: left; }
+    .form-group label { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,164,74,0.2); border-radius: 2px; padding: 14px 16px; color: #fff; font-family: var(--fuente-cuerpo); font-size: 0.95rem; transition: border-color 0.3s; outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--color-primario); }
+    .form-group select option { background: var(--color-secundario); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-form { grid-column: span 2; background: var(--color-primario); color: #1E0A1A; border: none; padding: 16px 40px; border-radius: 2px; font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; margin-top: 8px; }
+    .btn-form:hover { background: var(--color-acento); transform: translateY(-2px); }
+    .form-success { display: none; grid-column: span 2; background: rgba(80,200,120,0.12); border: 1px solid rgba(80,200,120,0.35); border-radius: 4px; padding: 20px; color: #7be0a0; font-weight: 600; text-align: center; }
+    .contacto-extras { max-width: 700px; margin: 36px auto 0; display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+    .contacto-item { color: rgba(255,255,255,0.6); font-size: 0.9rem; font-weight: 300; }
+    .contacto-item span { color: var(--color-acento); font-weight: 600; margin-right: 8px; }
+    footer { background: #0d050a; color: rgba(255,255,255,0.4); text-align: center; padding: 36px 20px; font-size: 0.82rem; }
+    footer strong { color: var(--color-acento); }
+    .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.35); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--color-acento); }
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 9998; background: #25D366; color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: transform 0.3s; }
+    .wa-float:hover { transform: scale(1.1); }
+    .btn-arriba { position: fixed; bottom: 96px; right: 28px; z-index: 9998; background: var(--color-primario); color: #1E0A1A; width: 46px; height: 46px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 1.2rem; box-shadow: 0 4px 16px rgba(201,164,74,0.4); transition: all 0.3s; border: none; cursor: pointer; }
+    .btn-arriba:hover { background: var(--color-secundario); color: #fff; }
+    .btn-arriba.visible { display: flex; }
+    .animar { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .animar.visible { opacity: 1; transform: translateY(0); }
+    .animar-delay-1 { transition-delay: 0.1s; } .animar-delay-2 { transition-delay: 0.2s; } .animar-delay-3 { transition-delay: 0.3s; } .animar-delay-4 { transition-delay: 0.4s; } .animar-delay-5 { transition-delay: 0.5s; } .animar-delay-6 { transition-delay: 0.6s; }
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; } .nav-links { display: none; } .hamburger { display: flex; }
+      .hero { padding: 100px 20px 60px; background-attachment: scroll; }
+      .hero h1 { font-size: 2.6rem; } .hero p { font-size: 1rem; }
+      .btn-hero { display: block; margin: 8px auto; max-width: 280px; text-align: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } .stat-numero { font-size: 2.6rem; }
+      .sobre { grid-template-columns: 1fr; gap: 30px; } .sobre-img img { height: 280px; }
+      .servicios-grid { grid-template-columns: 1fr; } .precios-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 160px); } .g-item:first-child { grid-row: span 1; }
+      .testimonios-grid { grid-template-columns: 1fr; }
+      .mapa-wrapper { grid-template-columns: 1fr; } .mapa-info { padding: 40px 24px; } .mapa-iframe { height: 280px; }
+      .contacto-wrapper { grid-template-columns: 1fr; } .contacto-wrapper .full, .btn-form { grid-column: span 1; }
+      .contacto-extras { flex-direction: column; align-items: center; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">Salón <span>Éclat</span></div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#nosotros">El Salón</a></li>
+    <li><a href="#servicios">Eventos</a></li>
+    <li><a href="#precios">Paquetes</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Cotizar Evento</a></li>
+  </ul>
+</nav>
+<nav class="nav-mobile" id="navMobile">
+  <a href="#nosotros" onclick="toggleMenu()">El Salón</a>
+  <a href="#servicios" onclick="toggleMenu()">Eventos</a>
+  <a href="#precios" onclick="toggleMenu()">Paquetes</a>
+  <a href="#galeria" onclick="toggleMenu()">Galería</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  <a href="#contacto" class="nav-cta-mobile" onclick="toggleMenu()">✦ Cotizar Evento</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Eventos Inolvidables</div>
+    <h1>Celebra los momentos <em>más especiales</em> de tu vida</h1>
+    <p>Capacidad para 400 personas, decoración exclusiva, catering gourmet y atención personalizada para tu evento soñado.</p>
+    <a href="#contacto" class="btn-hero">Cotizar Evento</a>
+    <a href="#servicios" class="btn-hero outline">Ver Paquetes ↓</a>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item animar animar-delay-1"><span class="stat-numero" data-meta="12">0</span><span class="stat-label">Años celebrando</span></div>
+    <div class="stat-item animar animar-delay-2"><span class="stat-numero" data-meta="2500">0</span><span class="stat-label">Eventos realizados</span></div>
+    <div class="stat-item animar animar-delay-3"><span class="stat-numero" data-meta="400">0</span><span class="stat-label">Personas de capacidad</span></div>
+    <div class="stat-item animar animar-delay-4"><span class="stat-numero" data-meta="98">0</span><span class="stat-label">% satisfacción</span></div>
+  </div>
+</section>
+
+<section id="nosotros" style="background: var(--color-fondo-claro);">
+  <div class="sobre">
+    <div class="sobre-img animar"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80" alt="Salón de fiestas" /></div>
+    <div class="sobre-texto animar animar-delay-2">
+      <div class="etiqueta">Nuestro Espacio</div>
+      <h2>Hacemos realidad tus eventos soñados</h2>
+      <p>Somos un salón de fiestas con más de 12 años de experiencia, diseñado para que cada celebración sea única, elegante y perfectamente memorable.</p>
+      <p>Contamos con instalaciones de lujo, equipo de iluminación y sonido profesional, cocina equipada y un equipo dedicado a cada detalle de tu evento.</p>
+      <a href="#contacto" class="btn-hero" style="display:inline-block; margin-top:10px;">Reservar Fecha →</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="servicios-section">
+  <div class="etiqueta animar">Tipos de Eventos</div>
+  <h2 class="animar animar-delay-1">Para cada celebración</h2>
+  <p class="animar animar-delay-2">Nos adaptamos a tu evento y lo convertimos en algo extraordinario.</p>
+  <div class="servicios-grid">
+    <div class="servicio-card animar animar-delay-1"><div class="servicio-icono">👑</div><h3>XV Años</h3><p>Celebra la quinceañera con decoración temática, vals coordinado, pastel de diseño y servicio de meseros.</p></div>
+    <div class="servicio-card animar animar-delay-2"><div class="servicio-icono">💍</div><h3>Bodas</h3><p>El día más especial de tu vida merece el escenario perfecto. Coordinamos todo para que solo disfrutes.</p></div>
+    <div class="servicio-card animar animar-delay-3"><div class="servicio-icono">👶</div><h3>Baby Shower</h3><p>Celebra la llegada del nuevo integrante con decoración temática y un ambiente cálido y acogedor.</p></div>
+    <div class="servicio-card animar animar-delay-4"><div class="servicio-icono">🏢</div><h3>Eventos Corporativos</h3><p>Congresos, premiaciones y cenas de empresa con equipamiento AV profesional y servicio ejecutivo.</p></div>
+    <div class="servicio-card animar animar-delay-5"><div class="servicio-icono">🎂</div><h3>Cumpleaños</h3><p>Desde fiestas infantiles hasta celebraciones de adultos con temas personalizados y entretenimiento.</p></div>
+    <div class="servicio-card animar animar-delay-6"><div class="servicio-icono">🎓</div><h3>Graduaciones</h3><p>Celebra el logro académico con un evento memorable para toda la generación y sus familias.</p></div>
+  </div>
+</section>
+
+<section id="precios" class="precios-section">
+  <div class="etiqueta animar">Paquetes</div>
+  <h2 class="animar animar-delay-1">Elige tu Paquete</h2>
+  <p class="animar animar-delay-2">Todos incluyen estacionamiento gratuito y coordinación de evento.</p>
+  <div class="precios-grid">
+    <div class="precio-card animar animar-delay-1">
+      <div class="precio-nombre">Clásico</div>
+      <div class="precio-monto">$18,000</div>
+      <div class="precio-desde">hasta 150 personas (MXN)</div>
+      <ul class="precio-lista"><li>Salón por 6 horas</li><li>Mesas y sillas incluidas</li><li>Iluminación básica</li><li>Servicio de meseros</li><li>Estacionamiento</li></ul>
+      <a href="#contacto" class="btn-precio">Cotizar →</a>
+    </div>
+    <div class="precio-card destacado animar animar-delay-2">
+      <div class="precio-badge">✦ Más elegido</div>
+      <div class="precio-nombre">Premier</div>
+      <div class="precio-monto">$35,000</div>
+      <div class="precio-desde">hasta 300 personas (MXN)</div>
+      <ul class="precio-lista"><li>Salón por 8 horas</li><li>Decoración temática incluida</li><li>Iluminación LED + efectos</li><li>Servicio de meseros</li><li>Sonido profesional</li><li>Coordinador de evento</li></ul>
+      <a href="#contacto" class="btn-precio">Cotizar →</a>
+    </div>
+    <div class="precio-card animar animar-delay-3">
+      <div class="precio-nombre">Grand Éclat</div>
+      <div class="precio-monto">$60,000</div>
+      <div class="precio-desde">hasta 400 personas (MXN)</div>
+      <ul class="precio-lista"><li>Salón completo 10 horas</li><li>Decoración premium</li><li>Catering gourmet incluido</li><li>Barra de bebidas</li><li>DJ profesional</li><li>Fotografía y video</li></ul>
+      <a href="#contacto" class="btn-precio">Cotizar →</a>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="galeria-section">
+  <div class="etiqueta animar">Nuestros Eventos</div>
+  <h2 class="animar animar-delay-1">Momentos que perduran</h2>
+  <div class="galeria-grid">
+    <div class="g-item" onclick="abrirLightbox(0)"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80" alt="Salón decorado" /></div>
+    <div class="g-item" onclick="abrirLightbox(1)"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80" alt="Boda elegante" /></div>
+    <div class="g-item" onclick="abrirLightbox(2)"><img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=600&q=80" alt="Evento nocturno" /></div>
+    <div class="g-item" onclick="abrirLightbox(3)"><img src="https://images.unsplash.com/photo-1478146059778-26b7b65f8437?w=600&q=80" alt="XV años" /></div>
+    <div class="g-item" onclick="abrirLightbox(4)"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Celebración" /></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox"><button class="lightbox-cerrar" onclick="cerrarLightbox()">×</button><button class="lightbox-prev" onclick="cambiarFoto(-1)">‹</button><img id="lightbox-img" src="" alt=""/><button class="lightbox-next" onclick="cambiarFoto(1)">›</button></div>
+
+<section class="testimonios-section">
+  <div class="etiqueta animar">Testimonios</div>
+  <h2 class="animar animar-delay-1">Lo que dicen nuestras familias</h2>
+  <div class="testimonios-grid">
+    <div class="testimonio-card animar animar-delay-1"><div class="estrellas">★★★★★</div><p>"Los XV de mi hija fueron perfectos. El salón lucía espectacular y el personal atendió cada detalle. Gracias Éclat."</p><div class="testimonio-autor">— Claudia Herrera</div></div>
+    <div class="testimonio-card animar animar-delay-2"><div class="estrellas">★★★★★</div><p>"Nuestra boda superó todas las expectativas. El coordinador estuvo presente en todo momento. Lo recomendamos al 100%."</p><div class="testimonio-autor">— Jorge & Daniela Morales</div></div>
+    <div class="testimonio-card animar animar-delay-3"><div class="estrellas">★★★★★</div><p>"El evento corporativo de nuestra empresa fue impecable. Puntualidad, profesionalismo y un espacio realmente elegante."</p><div class="testimonio-autor">— Ing. Ramón Castillo</div></div>
+  </div>
+</section>
+
+<section class="mapa-section">
+  <div class="mapa-wrapper">
+    <div class="mapa-info animar">
+      <div class="etiqueta">Visítanos</div>
+      <h2>Agenda una visita al salón</h2>
+      <div class="mapa-dato"><div class="mapa-dato-icono">📍</div><div class="mapa-dato-texto"><strong>Dirección</strong><span>Blvd. Celebración #789, Col. Jardines, Toluca, Méx.</span></div></div>
+      <div class="mapa-dato"><div class="mapa-dato-icono">🕐</div><div class="mapa-dato-texto"><strong>Oficina de ventas</strong><span>Lunes a Sábado: 10:00am – 7:00pm</span></div></div>
+      <div class="mapa-dato"><div class="mapa-dato-icono">📞</div><div class="mapa-dato-texto"><strong>Teléfono</strong><span>722 345 6789</span></div></div>
+      <div class="mapa-dato"><div class="mapa-dato-icono">🅿️</div><div class="mapa-dato-texto"><strong>Estacionamiento</strong><span>Estacionamiento propio para 120 autos</span></div></div>
+    </div>
+    <iframe class="mapa-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.661559546965!2d-99.14340578509485!3d19.422012086886573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sCiudad%20de%20M%C3%A9xico!5e0!3m2!1ses-419!2smx!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section id="contacto" class="contacto-section">
+  <div class="etiqueta">Reservaciones</div>
+  <h2>Cotiza tu Evento</h2>
+  <p>Completa el formulario y te contactamos por WhatsApp con tu propuesta personalizada.</p>
+  <form class="contacto-wrapper" id="contactForm" onsubmit="enviarWhatsApp(event)">
+    <div class="form-group"><label>Nombre completo *</label><input type="text" id="f-nombre" placeholder="Tu nombre" required /></div>
+    <div class="form-group"><label>Teléfono / WhatsApp *</label><input type="tel" id="f-telefono" placeholder="ej. 722 345 6789" required /></div>
+    <div class="form-group"><label>Correo electrónico</label><input type="email" id="f-email" placeholder="tu@correo.com" /></div>
+    <div class="form-group"><label>Tipo de evento *</label>
+      <select id="f-servicio" required>
+        <option value="">Selecciona el tipo de evento</option>
+        <option>XV Años</option><option>Boda</option><option>Baby Shower</option>
+        <option>Graduación</option><option>Cumpleaños</option><option>Evento corporativo</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Fecha del evento</label><input type="date" id="f-fecha" /></div>
+    <div class="form-group"><label>Número de invitados</label><input type="text" id="f-hora" placeholder="ej. 150 personas" /></div>
+    <div class="form-group full"><label>Detalles adicionales</label><textarea id="f-mensaje" placeholder="Cuéntanos tu visión para el evento..."></textarea></div>
+    <button type="submit" class="btn-form" id="btnEnviar">💬 Solicitar Cotización →</button>
+    <div class="form-success" id="formSuccess">✅ ¡Redirigiendo a WhatsApp! Pronto recibirás tu cotización personalizada.</div>
+  </form>
+  <div class="contacto-extras">
+    <div class="contacto-item"><span>📞</span>722 345 6789</div>
+    <div class="contacto-item"><span>📍</span>Blvd. Celebración #789, Toluca</div>
+    <div class="contacto-item"><span>🕐</span>Lun – Sáb: 10am – 7pm</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links"><a href="#nosotros">El Salón</a><a href="#servicios">Eventos</a><a href="#precios">Paquetes</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></div>
+  <p>© 2025 <strong>Salón Éclat</strong> — Todos los derechos reservados.</p>
+  <p style="margin-top:8px; font-size:0.75rem; opacity:0.4;">Diseñado con ❤️ en México</p>
+</footer>
+<button class="btn-arriba" id="btnArriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/5217223456789?text=Hola,%20vi%20su%20página%20y%20me%20gustaría%20cotizar%20un%20evento." class="wa-float" target="_blank">💬</a>
+
+<script>
+  function toggleMenu() { document.getElementById('hamburger').classList.toggle('abierto'); document.getElementById('navMobile').classList.toggle('abierto'); document.body.style.overflow = document.getElementById('navMobile').classList.contains('abierto') ? 'hidden' : ''; }
+  window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); document.getElementById('btnArriba').classList.toggle('visible', window.scrollY > 400); });
+  const observador = new IntersectionObserver((entradas) => { entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); const n = e.target.querySelector('[data-meta]'); if (n) animarContador(n); } }); }, { threshold: 0.15 });
+  document.querySelectorAll('.animar').forEach(el => observador.observe(el));
+  function animarContador(el) { const meta=parseInt(el.getAttribute('data-meta')); const dur=1800; const ini=performance.now(); function upd(now){const p=Math.min((now-ini)/dur,1);const e2=1-Math.pow(1-p,3);el.textContent=Math.floor(e2*meta);if(p<1)requestAnimationFrame(upd);else el.textContent=meta;} requestAnimationFrame(upd); }
+  const fotos=['https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1200&q=90','https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200&q=90','https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=1200&q=90','https://images.unsplash.com/photo-1478146059778-26b7b65f8437?w=1200&q=90','https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=90'];
+  let fotoActual=0;
+  function abrirLightbox(i){fotoActual=i;document.getElementById('lightbox-img').src=fotos[i];document.getElementById('lightbox').classList.add('activo');document.body.style.overflow='hidden';}
+  function cerrarLightbox(){document.getElementById('lightbox').classList.remove('activo');document.body.style.overflow='';}
+  function cambiarFoto(d){fotoActual=(fotoActual+d+fotos.length)%fotos.length;document.getElementById('lightbox-img').src=fotos[fotoActual];}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarLightbox();if(e.key==='ArrowLeft')cambiarFoto(-1);if(e.key==='ArrowRight')cambiarFoto(1);});
+  document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)cerrarLightbox();});
+  function enviarWhatsApp(e){
+    e.preventDefault();
+    const n=document.getElementById('f-nombre').value,t=document.getElementById('f-telefono').value,s=document.getElementById('f-servicio').value,f=document.getElementById('f-fecha').value,h=document.getElementById('f-hora').value,m=document.getElementById('f-mensaje').value;
+    if(!n||!t||!s)return;
+    const numeroWA='5217223456789';
+    const texto=`¡Hola Salón Éclat! 🎉\nSolicito cotización para un evento.\n\n👤 *Nombre:* ${n}\n📱 *Teléfono:* ${t}\n🎊 *Tipo de evento:* ${s}\n📅 *Fecha:* ${f||'Por definir'}\n👥 *Invitados:* ${h||'Por definir'}\n${m?`💬 *Detalles:* ${m}`:''}\n\nVi su página web. ¡Gracias!`;
+    const btn=document.getElementById('btnEnviar');btn.textContent='Abriendo WhatsApp...';btn.disabled=true;
+    setTimeout(()=>{document.getElementById('formSuccess').style.display='block';btn.style.display='none';window.open(`https://wa.me/${numeroWA}?text=${encodeURIComponent(texto)}`,'_blank');},800);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Impacto Visual — Publicidad & Diseño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primario:    #E8500A;
+      --color-secundario:  #0F0F0F;
+      --color-acento:      #F7A440;
+      --color-fondo-claro: #F8F5F2;
+      --color-texto:       #0F0F0F;
+      --color-texto-claro: #FFFFFF;
+      --fuente-titulo:     'Syne', sans-serif;
+      --fuente-cuerpo:     'Space Grotesk', sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--fuente-cuerpo);color:var(--color-texto);background:var(--color-fondo-claro);line-height:1.7;}
+    img{max-width:100%;display:block;} a{text-decoration:none;color:inherit;} section{padding:80px 20px;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(15,15,15,0.97);backdrop-filter:blur(12px);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;transition:box-shadow 0.3s;}
+    nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.5);}
+    .nav-logo{font-family:var(--fuente-titulo);font-size:1.3rem;color:#fff;letter-spacing:0;font-weight:800;}
+    .nav-logo span{color:var(--color-primario);}
+    .nav-links{display:flex;gap:28px;list-style:none;align-items:center;}
+    .nav-links a{color:rgba(255,255,255,0.75);font-size:0.85rem;letter-spacing:0.5px;transition:color 0.3s;}
+    .nav-links a:hover{color:var(--color-acento);}
+    .nav-cta{background:var(--color-primario);color:#fff!important;padding:10px 24px;border-radius:4px;font-weight:700;}
+    .nav-cta:hover{background:var(--color-acento);color:var(--color-secundario)!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+    .hamburger span{display:block;width:26px;height:2px;background:#fff;border-radius:2px;transition:all 0.3s;}
+    .hamburger.abierto span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.abierto span:nth-child(2){opacity:0;}
+    .hamburger.abierto span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .nav-mobile{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,15,15,0.99);flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+    .nav-mobile.abierto{display:flex;}
+    .nav-mobile a{color:#fff;font-size:1.8rem;font-family:var(--fuente-titulo);font-weight:800;transition:color 0.3s;}
+    .nav-mobile a:hover{color:var(--color-acento);}
+    .nav-mobile .nav-cta-mobile{background:var(--color-primario);padding:14px 40px;border-radius:4px;font-weight:700;font-family:var(--fuente-cuerpo);font-size:1rem;}
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:flex-start;padding:120px 6% 80px;position:relative;overflow:hidden;background:#0F0F0F;}
+    .hero::before{content:'';position:absolute;right:-10%;top:-20%;width:70vw;height:130%;background:radial-gradient(ellipse at 60% 40%,rgba(232,80,10,0.18) 0%,transparent 65%);pointer-events:none;}
+    .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+    .hero-content{position:relative;z-index:2;max-width:780px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,80,10,0.15);border:1px solid rgba(232,80,10,0.4);color:var(--color-acento);font-size:0.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:4px;margin-bottom:28px;}
+    .hero h1{font-family:var(--fuente-titulo);font-size:clamp(2.8rem,6vw,5.5rem);color:#fff;line-height:1.0;margin-bottom:24px;font-weight:800;}
+    .hero h1 em{font-style:normal;color:var(--color-primario);position:relative;}
+    .hero p{font-size:1.1rem;color:rgba(255,255,255,0.65);max-width:520px;margin-bottom:40px;font-weight:300;}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+    .btn-hero{display:inline-block;background:var(--color-primario);color:#fff;padding:16px 44px;border-radius:4px;font-size:0.95rem;font-weight:700;transition:all 0.3s;}
+    .btn-hero:hover{background:var(--color-acento);color:var(--color-secundario);transform:translateY(-2px);box-shadow:0 8px 25px rgba(232,80,10,0.4);}
+    .btn-hero.outline{background:transparent;border:1px solid rgba(255,255,255,0.3);color:#fff;padding:16px 44px;}
+    .btn-hero.outline:hover{border-color:var(--color-acento);color:var(--color-acento);}
+    .stats-section{background:var(--color-primario);padding:50px 20px;}
+    .stats-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+    .stat-item{color:#fff;}
+    .stat-numero{font-family:var(--fuente-titulo);font-size:3rem;font-weight:800;line-height:1;display:block;}
+    .stat-label{font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;opacity:0.85;margin-top:6px;}
+    .sobre{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .sobre-img{border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+    .sobre-img img{width:100%;height:420px;object-fit:cover;}
+    .etiqueta{font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--color-primario);margin-bottom:12px;}
+    .sobre-texto h2{font-family:var(--fuente-titulo);font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.15;margin-bottom:18px;color:var(--color-secundario);font-weight:800;}
+    .sobre-texto p{color:#555;margin-bottom:14px;}
+    .servicios-section{background:var(--color-secundario);text-align:center;}
+    .servicios-section .etiqueta{color:var(--color-acento);}
+    .servicios-section h2{font-family:var(--fuente-titulo);font-size:clamp(1.8rem,3vw,2.8rem);color:#fff;margin-bottom:12px;font-weight:800;}
+    .servicios-section>p{color:rgba(255,255,255,0.55);max-width:540px;margin:0 auto 50px;}
+    .servicios-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+    .servicio-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:36px 28px;text-align:left;transition:all 0.3s;}
+    .servicio-card:hover{background:rgba(232,80,10,0.1);transform:translateY(-6px);border-color:var(--color-primario);box-shadow:0 12px 40px rgba(232,80,10,0.15);}
+    .servicio-icono{font-size:2.2rem;margin-bottom:16px;}
+    .servicio-card h3{font-family:var(--fuente-titulo);color:#fff;font-size:1.15rem;margin-bottom:8px;font-weight:700;}
+    .servicio-card p{color:rgba(255,255,255,0.5);font-size:0.9rem;}
+    .precios-section{background:var(--color-fondo-claro);text-align:center;}
+    .precios-section h2{font-family:var(--fuente-titulo);font-size:clamp(1.8rem,3vw,2.8rem);color:var(--color-secundario);margin-bottom:12px;font-weight:800;}
+    .precios-section>p{color:#777;max-width:500px;margin:0 auto 50px;}
+    .precios-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+    .precio-card{background:#fff;border-radius:10px;padding:40px 32px;box-shadow:0 4px 30px rgba(0,0,0,0.07);border:2px solid transparent;transition:all 0.3s;position:relative;}
+    .precio-card:hover{border-color:var(--color-primario);transform:translateY(-4px);box-shadow:0 16px 50px rgba(232,80,10,0.12);}
+    .precio-card.destacado{border-color:var(--color-primario);background:linear-gradient(135deg,#fff 0%,#fff3ee 100%);}
+    .precio-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--color-primario);color:#fff;font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 18px;border-radius:20px;white-space:nowrap;}
+    .precio-nombre{font-family:var(--fuente-titulo);font-size:1.3rem;color:var(--color-secundario);margin-bottom:8px;font-weight:800;}
+    .precio-monto{font-family:var(--fuente-titulo);font-size:3rem;color:var(--color-primario);font-weight:800;line-height:1;margin:16px 0 6px;}
+    .precio-desde{font-size:0.8rem;color:#999;margin-bottom:24px;}
+    .precio-lista{list-style:none;text-align:left;margin-bottom:28px;}
+    .precio-lista li{padding:8px 0;border-bottom:1px solid #f0f0f0;color:#555;font-size:0.92rem;display:flex;align-items:center;gap:10px;}
+    .precio-lista li::before{content:"✓";color:var(--color-primario);font-weight:700;flex-shrink:0;}
+    .btn-precio{display:block;background:var(--color-primario);color:#fff;padding:14px;border-radius:6px;font-weight:700;text-align:center;transition:all 0.3s;letter-spacing:0.5px;}
+    .btn-precio:hover{background:var(--color-secundario);transform:translateY(-2px);}
+    .precio-card.destacado .btn-precio{background:var(--color-secundario);}
+    .precio-card.destacado .btn-precio:hover{background:var(--color-primario);}
+    .galeria-section{background:var(--color-secundario);text-align:center;}
+    .galeria-section .etiqueta{color:var(--color-acento);}
+    .galeria-section h2{font-family:var(--fuente-titulo);font-size:clamp(1.8rem,3vw,2.8rem);color:#fff;margin-bottom:40px;font-weight:800;}
+    .galeria-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,220px);gap:12px;}
+    .g-item{overflow:hidden;border-radius:8px;cursor:pointer;position:relative;}
+    .g-item::after{content:"↗";position:absolute;inset:0;background:rgba(232,80,10,0.7);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;font-family:var(--fuente-titulo);opacity:0;transition:opacity 0.3s;}
+    .g-item:hover::after{opacity:1;}
+    .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+    .g-item:hover img{transform:scale(1.08);}
+    .g-item:first-child{grid-row:span 2;}
+    .lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.96);align-items:center;justify-content:center;padding:20px;}
+    .lightbox.activo{display:flex;}
+    .lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:6px;}
+    .lightbox-cerrar{position:absolute;top:20px;right:28px;color:#fff;font-size:2.5rem;cursor:pointer;background:none;border:none;}
+    .lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:2rem;cursor:pointer;background:rgba(255,255,255,0.08);border:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.3s;}
+    .lightbox-prev{left:16px;} .lightbox-next{right:16px;}
+    .lightbox-prev:hover,.lightbox-next:hover{background:var(--color-primario);}
+    .testimonios-section{background:#fff;text-align:center;}
+    .testimonios-section h2{font-family:var(--fuente-titulo);font-size:clamp(1.8rem,3vw,2.6rem);color:var(--color-secundario);margin-bottom:40px;font-weight:800;}
+    .testimonios-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+    .testimonio-card{background:var(--color-fondo-claro);border-radius:10px;padding:32px 28px;text-align:left;border-top:3px solid var(--color-primario);transition:transform 0.3s;}
+    .testimonio-card:hover{transform:translateY(-4px);}
+    .estrellas{color:var(--color-primario);font-size:1.1rem;margin-bottom:12px;}
+    .testimonio-card p{color:#555;font-style:italic;margin-bottom:18px;font-size:0.93rem;}
+    .testimonio-autor{font-weight:700;font-size:0.85rem;color:var(--color-secundario);}
+    .mapa-section{padding:0;}
+    .mapa-wrapper{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;}
+    .mapa-info{padding:60px 50px;display:flex;flex-direction:column;justify-content:center;gap:24px;background:var(--color-fondo-claro);}
+    .mapa-info h2{font-family:var(--fuente-titulo);font-size:2.2rem;color:var(--color-secundario);line-height:1.2;font-weight:800;}
+    .mapa-dato{display:flex;gap:16px;align-items:flex-start;}
+    .mapa-dato-icono{font-size:1.4rem;flex-shrink:0;}
+    .mapa-dato-texto strong{display:block;color:var(--color-secundario);font-size:0.82rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;font-weight:700;}
+    .mapa-dato-texto span{color:#666;font-size:0.93rem;}
+    .mapa-iframe{width:100%;height:420px;display:block;border:none;}
+    .contacto-section{background:var(--color-secundario);text-align:center;}
+    .contacto-section .etiqueta{color:var(--color-acento);}
+    .contacto-section h2{font-family:var(--fuente-titulo);font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:10px;font-weight:800;}
+    .contacto-section>p{color:rgba(255,255,255,0.55);margin-bottom:44px;}
+    .contacto-wrapper{max-width:700px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .contacto-wrapper .full{grid-column:span 2;}
+    .form-group{display:flex;flex-direction:column;text-align:left;}
+    .form-group label{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:6px;}
+    .form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:14px 16px;color:#fff;font-family:var(--fuente-cuerpo);font-size:0.95rem;transition:border-color 0.3s;outline:none;}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--color-primario);}
+    .form-group select option{background:var(--color-secundario);}
+    .form-group textarea{resize:vertical;min-height:110px;}
+    .btn-form{grid-column:span 2;background:var(--color-primario);color:#fff;border:none;padding:16px 40px;border-radius:6px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.3s;margin-top:8px;}
+    .btn-form:hover{background:var(--color-acento);color:var(--color-secundario);transform:translateY(-2px);}
+    .form-success{display:none;grid-column:span 2;background:rgba(80,200,120,0.12);border:1px solid rgba(80,200,120,0.35);border-radius:6px;padding:20px;color:#7be0a0;font-weight:600;text-align:center;}
+    .contacto-extras{max-width:700px;margin:36px auto 0;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;}
+    .contacto-item{color:rgba(255,255,255,0.55);font-size:0.9rem;}
+    .contacto-item span{color:var(--color-acento);font-weight:700;margin-right:8px;}
+    footer{background:#080808;color:rgba(255,255,255,0.4);text-align:center;padding:36px 20px;font-size:0.85rem;}
+    footer strong{color:var(--color-primario);}
+    .footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px;flex-wrap:wrap;}
+    .footer-links a{color:rgba(255,255,255,0.3);font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s;}
+    .footer-links a:hover{color:var(--color-acento);}
+    .wa-float{position:fixed;bottom:28px;right:28px;z-index:9998;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 6px 24px rgba(37,211,102,0.45);transition:transform 0.3s;}
+    .wa-float:hover{transform:scale(1.1);}
+    .btn-arriba{position:fixed;bottom:96px;right:28px;z-index:9998;background:var(--color-primario);color:#fff;width:46px;height:46px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 16px rgba(232,80,10,0.4);transition:all 0.3s;border:none;cursor:pointer;}
+    .btn-arriba:hover{background:var(--color-acento);color:var(--color-secundario);}
+    .btn-arriba.visible{display:flex;}
+    .animar{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+    .animar.visible{opacity:1;transform:translateY(0);}
+    .animar-delay-1{transition-delay:0.1s;}.animar-delay-2{transition-delay:0.2s;}.animar-delay-3{transition-delay:0.3s;}.animar-delay-4{transition-delay:0.4s;}.animar-delay-5{transition-delay:0.5s;}.animar-delay-6{transition-delay:0.6s;}
+    @media(max-width:768px){
+      nav{padding:14px 20px;}.nav-links{display:none;}.hamburger{display:flex;}
+      .hero{padding:100px 5% 60px;}.hero h1{font-size:2.6rem;}.hero p{font-size:1rem;}
+      .hero-btns{flex-direction:column;}.btn-hero{display:block;text-align:center;}
+      .stats-grid{grid-template-columns:repeat(2,1fr);gap:24px;}.stat-numero{font-size:2.4rem;}
+      .sobre{grid-template-columns:1fr;gap:30px;}.sobre-img img{height:280px;}
+      .servicios-grid{grid-template-columns:1fr;}.precios-grid{grid-template-columns:1fr;}
+      .galeria-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,160px);}.g-item:first-child{grid-row:span 1;}
+      .testimonios-grid{grid-template-columns:1fr;}
+      .mapa-wrapper{grid-template-columns:1fr;}.mapa-info{padding:40px 24px;}.mapa-iframe{height:280px;}
+      .contacto-wrapper{grid-template-columns:1fr;}.contacto-wrapper .full,.btn-form{grid-column:span 1;}
+      .contacto-extras{flex-direction:column;align-items:center;gap:14px;}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">Impacto<span>.</span>Visual</div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Empresa</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#precios">Paquetes</a></li>
+    <li><a href="#galeria">Portafolio</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Pedir Cotización</a></li>
+  </ul>
+</nav>
+<nav class="nav-mobile" id="navMobile">
+  <a href="#nosotros" onclick="toggleMenu()">Empresa</a>
+  <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+  <a href="#precios" onclick="toggleMenu()">Paquetes</a>
+  <a href="#galeria" onclick="toggleMenu()">Portafolio</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  <a href="#contacto" class="nav-cta-mobile" onclick="toggleMenu()">→ Cotización</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Comunicación Visual Profesional</div>
+    <h1>Haz que tu <em>marca</em> hable por ti</h1>
+    <p>Diseño, impresión digital y publicidad exterior para empresas que quieren destacar. Calidad profesional con entrega rápida.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-hero">Pedir Cotización</a>
+      <a href="#servicios" class="btn-hero outline">Ver Servicios ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item animar animar-delay-1"><span class="stat-numero" data-meta="8">0</span><span class="stat-label">Años en el mercado</span></div>
+    <div class="stat-item animar animar-delay-2"><span class="stat-numero" data-meta="350">0</span><span class="stat-label">Empresas atendidas</span></div>
+    <div class="stat-item animar animar-delay-3"><span class="stat-numero" data-meta="1200">0</span><span class="stat-label">Proyectos entregados</span></div>
+    <div class="stat-item animar animar-delay-4"><span class="stat-numero" data-meta="48">0</span><span class="stat-label">Horas entrega rápida</span></div>
+  </div>
+</section>
+
+<section id="nosotros" style="background:var(--color-fondo-claro);">
+  <div class="sobre">
+    <div class="sobre-img animar"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80" alt="Estudio de diseño"/></div>
+    <div class="sobre-texto animar animar-delay-2">
+      <div class="etiqueta">Quiénes somos</div>
+      <h2>Comunicación visual que genera resultados</h2>
+      <p>Somos un estudio de diseño y producción publicitaria con 8 años transformando ideas en materiales que impactan, venden y posicionan marcas en el mercado.</p>
+      <p>Desde el diseño de tu logo hasta la impresión de miles de folletos, te acompañamos en cada etapa con rapidez, calidad y precios competitivos.</p>
+      <a href="#contacto" class="btn-hero" style="display:inline-block;margin-top:10px;">Solicitar Cotización →</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="servicios-section">
+  <div class="etiqueta animar">Lo que hacemos</div>
+  <h2 class="animar animar-delay-1">Servicios de Publicidad</h2>
+  <p class="animar animar-delay-2">Todo lo que tu empresa necesita para comunicar con impacto.</p>
+  <div class="servicios-grid">
+    <div class="servicio-card animar animar-delay-1"><div class="servicio-icono">🖨️</div><h3>Impresión Digital</h3><p>Lonas, banners, flyers, tarjetas y papelería en alta resolución con entrega en 24 a 48 horas.</p></div>
+    <div class="servicio-card animar animar-delay-2"><div class="servicio-icono">🎨</div><h3>Diseño Gráfico</h3><p>Logotipos, identidad visual, branding completo y materiales de comunicación para tu empresa.</p></div>
+    <div class="servicio-card animar animar-delay-3"><div class="servicio-icono">📋</div><h3>Papelería Corporativa</h3><p>Tarjetas de presentación, hojas membretadas, sobres, carpetas y kits de bienvenida empresarial.</p></div>
+    <div class="servicio-card animar animar-delay-4"><div class="servicio-icono">🚗</div><h3>Rotulación de Vehículos</h3><p>Vinil para autos, camiones y flotillas. Tu empresa presente en cada calle de la ciudad.</p></div>
+    <div class="servicio-card animar animar-delay-5"><div class="servicio-icono">🪟</div><h3>Letreros y Fachadas</h3><p>Señalética, letras de relieve, fachadas iluminadas y letreros para interiores y exteriores.</p></div>
+    <div class="servicio-card animar animar-delay-6"><div class="servicio-icono">📱</div><h3>Publicidad en Redes</h3><p>Diseño de piezas para Instagram, Facebook y Google Ads. Artes listos para publicar.</p></div>
+  </div>
+</section>
+
+<section id="precios" class="precios-section">
+  <div class="etiqueta animar">Paquetes</div>
+  <h2 class="animar animar-delay-1">Elige tu Plan</h2>
+  <p class="animar animar-delay-2">Paquetes pensados para negocios de todos los tamaños.</p>
+  <div class="precios-grid">
+    <div class="precio-card animar animar-delay-1">
+      <div class="precio-nombre">Arranque</div>
+      <div class="precio-monto">$2,500</div>
+      <div class="precio-desde">paquete inicial (MXN)</div>
+      <ul class="precio-lista"><li>Diseño de logotipo</li><li>500 tarjetas de presentación</li><li>Hoja membretada</li><li>Firma de correo</li></ul>
+      <a href="#contacto" class="btn-precio">Cotizar →</a>
+    </div>
+    <div class="precio-card destacado animar animar-delay-2">
+      <div class="precio-badge">⭐ Más solicitado</div>
+      <div class="precio-nombre">Presencia</div>
+      <div class="precio-monto">$6,800</div>
+      <div class="precio-desde">paquete completo (MXN)</div>
+      <ul class="precio-lista"><li>Identidad visual completa</li><li>1,000 tarjetas de presentación</li><li>Papelería corporativa</li><li>Lona de 3x2m</li><li>10 artes para redes sociales</li><li>Entrega en 72 horas</li></ul>
+      <a href="#contacto" class="btn-precio">Cotizar →</a>
+    </div>
+    <div class="precio-card animar animar-delay-3">
+      <div class="precio-nombre">Empresa</div>
+      <div class="precio-monto">$14,500</div>
+      <div class="precio-desde">paquete premium (MXN)</div>
+      <ul class="precio-lista"><li>Todo el paquete Presencia</li><li>Rotulación de vehículo</li><li>Señalética de local</li><li>30 artes para redes</li><li>Manual de marca</li><li>Soporte 3 meses</li></ul>
+      <a href="#contacto" class="btn-precio">Cotizar →</a>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="galeria-section">
+  <div class="etiqueta animar">Portafolio</div>
+  <h2 class="animar animar-delay-1">Trabajos recientes</h2>
+  <div class="galeria-grid">
+    <div class="g-item" onclick="abrirLightbox(0)"><img src="https://images.unsplash.com/photo-1542744094-24638eff58bb?w=800&q=80" alt="Diseño publicitario"/></div>
+    <div class="g-item" onclick="abrirLightbox(1)"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80" alt="Branding"/></div>
+    <div class="g-item" onclick="abrirLightbox(2)"><img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&q=80" alt="Impresión digital"/></div>
+    <div class="g-item" onclick="abrirLightbox(3)"><img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?w=600&q=80" alt="Tarjetas presentación"/></div>
+    <div class="g-item" onclick="abrirLightbox(4)"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Oficina y publicidad"/></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox"><button class="lightbox-cerrar" onclick="cerrarLightbox()">×</button><button class="lightbox-prev" onclick="cambiarFoto(-1)">‹</button><img id="lightbox-img" src="" alt=""/><button class="lightbox-next" onclick="cambiarFoto(1)">›</button></div>
+
+<section class="testimonios-section">
+  <div class="etiqueta animar">Clientes</div>
+  <h2 class="animar animar-delay-1">Lo que dicen nuestros clientes</h2>
+  <div class="testimonios-grid">
+    <div class="testimonio-card animar animar-delay-1"><div class="estrellas">★★★★★</div><p>"Nos diseñaron toda la identidad visual y las lonas para nuestra apertura. En 48 horas teníamos todo listo. ¡Excelente servicio!"</p><div class="testimonio-autor">— Mtra. Sandra López, Escuela Activa</div></div>
+    <div class="testimonio-card animar animar-delay-2"><div class="estrellas">★★★★★</div><p>"Rotularon toda mi flotilla de 5 camionetas. El resultado fue increíble y los precios muy competitivos. Ya pedimos el segundo pedido."</p><div class="testimonio-autor">— Ing. Martín Reyes, Transportes Reyes</div></div>
+    <div class="testimonio-card animar animar-delay-3"><div class="estrellas">★★★★★</div><p>"El paquete Empresa fue la mejor inversión del año. Nuestro local ahora luce profesional y las ventas aumentaron notablemente."</p><div class="testimonio-autor">— Lic. Patricia Moreno, Consultora PM</div></div>
+  </div>
+</section>
+
+<section class="mapa-section">
+  <div class="mapa-wrapper">
+    <div class="mapa-info animar">
+      <div class="etiqueta">Visítanos</div>
+      <h2>Ven a ver nuestro estudio</h2>
+      <div class="mapa-dato"><div class="mapa-dato-icono">📍</div><div class="mapa-dato-texto"><strong>Dirección</strong><span>Av. Industria #555, Col. Industrial, Toluca, Méx.</span></div></div>
+      <div class="mapa-dato"><div class="mapa-dato-icono">🕐</div><div class="mapa-dato-texto"><strong>Horario</strong><span>Lunes a Viernes: 9:00am – 7:00pm · Sábado: 9am – 2pm</span></div></div>
+      <div class="mapa-dato"><div class="mapa-dato-icono">📞</div><div class="mapa-dato-texto"><strong>Teléfono</strong><span>722 567 8901</span></div></div>
+      <div class="mapa-dato"><div class="mapa-dato-icono">⚡</div><div class="mapa-dato-texto"><strong>Entrega express</strong><span>Pedidos urgentes en 24 horas con recargo</span></div></div>
+    </div>
+    <iframe class="mapa-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.661559546965!2d-99.14340578509485!3d19.422012086886573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sCiudad%20de%20M%C3%A9xico!5e0!3m2!1ses-419!2smx!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section id="contacto" class="contacto-section">
+  <div class="etiqueta">Cotizaciones</div>
+  <h2>Solicita tu Cotización</h2>
+  <p>Completa el formulario y te mandamos precio por WhatsApp en menos de 2 horas.</p>
+  <form class="contacto-wrapper" id="contactForm" onsubmit="enviarWhatsApp(event)">
+    <div class="form-group"><label>Nombre / Empresa *</label><input type="text" id="f-nombre" placeholder="Tu nombre o empresa" required/></div>
+    <div class="form-group"><label>Teléfono / WhatsApp *</label><input type="tel" id="f-telefono" placeholder="ej. 722 567 8901" required/></div>
+    <div class="form-group"><label>Correo electrónico</label><input type="email" id="f-email" placeholder="tu@correo.com"/></div>
+    <div class="form-group"><label>¿Qué necesitas? *</label>
+      <select id="f-servicio" required>
+        <option value="">Selecciona un servicio</option>
+        <option>Impresión digital</option><option>Diseño de logotipo</option>
+        <option>Papelería corporativa</option><option>Rotulación de vehículos</option>
+        <option>Lonas y banners</option><option>Señalética de local</option>
+        <option>Paquete completo</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="form-group"><label>¿Para cuándo lo necesitas?</label><input type="date" id="f-fecha"/></div>
+    <div class="form-group"><label>Cantidad aproximada</label><input type="text" id="f-hora" placeholder="ej. 500 flyers, 1 lona 3x2m"/></div>
+    <div class="form-group full"><label>Descripción del proyecto</label><textarea id="f-mensaje" placeholder="Cuéntanos más sobre tu proyecto, colores, medidas, materiales..."></textarea></div>
+    <button type="submit" class="btn-form" id="btnEnviar">💬 Enviar por WhatsApp →</button>
+    <div class="form-success" id="formSuccess">✅ ¡Mensaje enviado! Recibirás tu cotización en WhatsApp en menos de 2 horas.</div>
+  </form>
+  <div class="contacto-extras">
+    <div class="contacto-item"><span>📞</span>722 567 8901</div>
+    <div class="contacto-item"><span>📍</span>Av. Industria #555, Toluca</div>
+    <div class="contacto-item"><span>🕐</span>Lun – Vie: 9am – 7pm</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links"><a href="#nosotros">Empresa</a><a href="#servicios">Servicios</a><a href="#precios">Paquetes</a><a href="#galeria">Portafolio</a><a href="#contacto">Contacto</a></div>
+  <p>© 2025 <strong>Impacto.Visual</strong> — Todos los derechos reservados.</p>
+  <p style="margin-top:8px;font-size:0.75rem;opacity:0.4;">Diseñado con ❤️ en México</p>
+</footer>
+<button class="btn-arriba" id="btnArriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a href="https://wa.me/5217225678901?text=Hola,%20vi%20su%20página%20y%20quiero%20solicitar%20una%20cotización." class="wa-float" target="_blank">💬</a>
+
+<script>
+  function toggleMenu(){document.getElementById('hamburger').classList.toggle('abierto');document.getElementById('navMobile').classList.toggle('abierto');document.body.style.overflow=document.getElementById('navMobile').classList.contains('abierto')?'hidden':'';}
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);document.getElementById('btnArriba').classList.toggle('visible',window.scrollY>400);});
+  const obs=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');const n=en.target.querySelector('[data-meta]');if(n)animarContador(n);}});},{threshold:0.15});
+  document.querySelectorAll('.animar').forEach(el=>obs.observe(el));
+  function animarContador(el){const m=parseInt(el.getAttribute('data-meta'));const d=1800;const i=performance.now();function u(n){const p=Math.min((n-i)/d,1);const e=1-Math.pow(1-p,3);el.textContent=Math.floor(e*m);if(p<1)requestAnimationFrame(u);else el.textContent=m;}requestAnimationFrame(u);}
+  const fotos=['https://images.unsplash.com/photo-1542744094-24638eff58bb?w=1200&q=90','https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1200&q=90','https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=1200&q=90','https://images.unsplash.com/photo-1634942537034-2531766767d1?w=1200&q=90','https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=90'];
+  let fotoActual=0;
+  function abrirLightbox(i){fotoActual=i;document.getElementById('lightbox-img').src=fotos[i];document.getElementById('lightbox').classList.add('activo');document.body.style.overflow='hidden';}
+  function cerrarLightbox(){document.getElementById('lightbox').classList.remove('activo');document.body.style.overflow='';}
+  function cambiarFoto(d){fotoActual=(fotoActual+d+fotos.length)%fotos.length;document.getElementById('lightbox-img').src=fotos[fotoActual];}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarLightbox();if(e.key==='ArrowLeft')cambiarFoto(-1);if(e.key==='ArrowRight')cambiarFoto(1);});
+  document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)cerrarLightbox();});
+  function enviarWhatsApp(e){
+    e.preventDefault();
+    const n=document.getElementById('f-nombre').value,t=document.getElementById('f-telefono').value,s=document.getElementById('f-servicio').value,f=document.getElementById('f-fecha').value,h=document.getElementById('f-hora').value,m=document.getElementById('f-mensaje').value;
+    if(!n||!t||!s)return;
+    const numeroWA='5217225678901';
+    const texto=`¡Hola Impacto.Visual! 🎨\nSolicito una cotización.\n\n👤 *Empresa/Nombre:* ${n}\n📱 *Teléfono:* ${t}\n🖨️ *Servicio:* ${s}\n📅 *Fecha requerida:* ${f||'Por definir'}\n📦 *Cantidad:* ${h||'Por definir'}\n${m?`💬 *Descripción:* ${m}`:''}\n\nVi su página web. ¡Gracias!`;
+    const btn=document.getElementById('btnEnviar');btn.textContent='Abriendo WhatsApp...';btn.disabled=true;
+    setTimeout(()=>{document.getElementById('formSuccess').style.display='block';btn.style.display='none';window.open(`https://wa.me/${numeroWA}?text=${encodeURIComponent(texto)}`,'_blank');},800);
+  }
+</script>
+</body>
+</html>
